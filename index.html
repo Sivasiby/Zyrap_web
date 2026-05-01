@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zyrap Innovations — Products Built for the Real World</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* ─── RESET & ROOT ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:    #0a0b0f;
+  --paper:  #f4f3ef;
+  --mid:    #1a1c24;
+  --accent: #c8f135;
+  --muted:  #6b6f7a;
+  --border: rgba(255,255,255,0.08);
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
+#cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s var(--ease);
+}
+#cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid rgba(200,241,53,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.35s var(--ease);
+}
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring { transform: translate(-50%,-50%) scale(1.8); opacity: 0.4; }
+@media (hover: none), (max-width: 900px) {
+  #cursor, #cursor-ring { display: none !important; }
+  body { cursor: auto; }
+  .btn-primary, .btn-ghost, .nav-cta, .form-submit,
+  .nav-hamburger, .product-tab, .team-social { cursor: pointer; }
+}
+
+/* ─── NOISE OVERLAY ──────────────────────────────────────────── */
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:1; opacity:0.5;
+}
+
+/* ─── NAV ────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  transition: background 0.4s var(--ease), backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(10,11,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--paper); }
+.nav-cta {
+  background: var(--accent); color: var(--ink);
+  border: none; padding: 0.6rem 1.4rem; border-radius: 100px;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
+  cursor: none; transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+.nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(200,241,53,0.3); }
+.nav-hamburger { display: none; cursor: none; background: none; border: none; color: var(--paper); }
+
+/* ─── ZYRAP INTRO (above hero) ───────────────────────────────── */
+#zyrap-intro {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 8rem 5% 4rem; position: relative; overflow: hidden;
+}
+.zyrap-eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 1.4rem;
+  animation: fade-up 0.7s var(--ease) both;
+}
+.zyrap-brand {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.92; letter-spacing: -0.04em;
+  animation: fade-up 0.8s 0.05s var(--ease) both;
+}
+.zyrap-brand span { color: var(--accent); }
+.zyrap-tagline {
+  font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); font-weight: 300;
+  max-width: 520px; line-height: 1.7; margin: 1.8rem auto 0;
+  animation: fade-up 0.9s 0.12s var(--ease) both;
+}
+.zyrap-divider {
+  width: 1px; height: 60px; background: linear-gradient(to bottom, rgba(200,241,53,0.3), transparent);
+  margin: 3rem auto 0; animation: fade-up 1s 0.2s var(--ease) both;
+}
+
+/* ─── PRODUCT SWITCHER ───────────────────────────────────────── */
+#products {
+  padding: 0 5% 5rem; position: relative;
+}
+.products-label {
+  text-align: center;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 2rem;
+}
+.products-rail {
+  display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.product-tab {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.8rem; border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  cursor: none; transition: all 0.3s var(--ease);
+  position: relative; overflow: hidden;
+}
+.product-tab::before {
+  content:''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,241,53,0.06), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.product-tab:hover::before { opacity: 1; }
+.product-tab.active {
+  border-color: rgba(200,241,53,0.35);
+  background: rgba(200,241,53,0.05);
+}
+.product-tab-icon {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(200,241,53,0.08); border: 1px solid rgba(200,241,53,0.12);
+  display: flex; align-items: center; justify-content: center; color: var(--accent);
+  transition: background 0.3s;
+}
+.product-tab.active .product-tab-icon { background: rgba(200,241,53,0.15); }
+.product-tab-info { text-align: left; }
+.product-tab-name {
+  font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+  transition: color 0.2s;
+}
+.product-tab.active .product-tab-name { color: var(--accent); }
+.product-tab-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+.product-tab-badge {
+  position: absolute; top: 0.5rem; right: 0.6rem;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(200,241,53,0.12); color: var(--accent);
+  padding: 0.15rem 0.5rem; border-radius: 100px; border: 1px solid rgba(200,241,53,0.2);
+}
+.product-tab-coming {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(255,255,255,0.05); color: var(--muted);
+  padding: 0.15rem 0.5rem; border-radius: 100px; border: 1px solid var(--border);
+  position: absolute; top: 0.5rem; right: 0.6rem;
+}
+.products-hint {
+  text-align: center; font-size: 0.75rem; color: rgba(107,111,122,0.5);
+  margin-top: 1.2rem; letter-spacing: 0.04em;
+}
+
+/* ─── PRODUCT CONTENT WRAPPER ────────────────────────────────── */
+#product-content {
+  border-top: 1px solid var(--border);
+  animation: fade-up 0.5s var(--ease) both;
+}
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 8rem 5% 5rem; position: relative; overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,241,53,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,241,53,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,241,53,0.12) 0%, transparent 70%);
+  top: 10%; left: 50%; transform: translateX(-50%);
+  animation: pulse-orb 6s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(200,241,53,0.06) 0%, transparent 70%);
+  bottom: 20%; right: 10%;
+  animation: pulse-orb 8s ease-in-out infinite reverse;
+}
+@keyframes pulse-orb { 0%,100%{transform:translateX(-50%) scale(1);} 50%{transform:translateX(-50%) scale(1.15);} }
+@keyframes pulse-orb2 { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(200,241,53,0.08); border: 1px solid rgba(200,241,53,0.2);
+  border-radius: 100px; padding: 0.4rem 1rem;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 2rem; position: relative;
+  animation: fade-up 0.8s var(--ease) both;
+}
+.hero-badge::before {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background: var(--accent); animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-h1 {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.03em;
+  position: relative; animation: fade-up 0.9s 0.1s var(--ease) both;
+}
+.hero-h1 .line-accent { color: var(--accent); display: block; }
+.hero-h1 .line-outline {
+  -webkit-text-stroke: 2px rgba(244,243,239,0.25);
+  color: transparent; display: block;
+}
+.hero-sub {
+  max-width: 560px; color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+  margin: 2rem auto; animation: fade-up 1s 0.2s var(--ease) both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fade-up 1s 0.3s var(--ease) both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--accent); color: var(--ink);
+  padding: 0.9rem 2rem; border-radius: 100px;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  cursor: none; border: none;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(200,241,53,0.25); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--paper);
+  border: 1px solid rgba(244,243,239,0.15);
+  padding: 0.9rem 2rem; border-radius: 100px;
+  font-weight: 500; font-size: 0.95rem; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s; cursor: none;
+}
+.btn-ghost:hover { border-color: rgba(244,243,239,0.4); background: rgba(244,243,239,0.05); }
+
+.hero-stats {
+  display: flex; gap: 4rem; margin-top: 5rem; justify-content: center;
+  animation: fade-up 1s 0.4s var(--ease) both; position: relative;
+}
+.hero-stats::before {
+  content: ''; position: absolute; top: -2rem; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 2rem; background: rgba(244,243,239,0.12);
+}
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-head); font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+.stat-lbl { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+
+/* ─── SCROLL INDICATOR ───────────────────────────────────────── */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--muted); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: fade-up 1s 1s var(--ease) both;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scroll-drop 2s ease-in-out infinite;
+}
+@keyframes scroll-drop { 0%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} 100%{opacity:0;transform:scaleY(0);transform-origin:bottom} }
+
+/* ─── SECTION BASE ───────────────────────────────────────────── */
+section { padding: 7rem 5%; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.2rem;
+}
+.section-label::before { content:'—'; opacity: 0.5; }
+.section-title {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em;
+}
+.section-body { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 560px; margin-top: 1rem; }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── PROBLEM ────────────────────────────────────────────────── */
+#problem { background: var(--mid); }
+.problem-inner { max-width: 1200px; margin: 0 auto; }
+.problem-header { text-align: center; margin-bottom: 4rem; }
+.problems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+.problem-card {
+  background: rgba(255,255,255,0.03); padding: 2.5rem;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.problem-card:hover { background: rgba(255,255,255,0.06); }
+.problem-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.problem-card:hover::after { transform: scaleX(1); }
+.problem-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(200,241,53,0.08); border: 1px solid rgba(200,241,53,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem; color: var(--accent);
+}
+.problem-card h3 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+.problem-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+/* ─── SOLUTION / PRODUCT ─────────────────────────────────────── */
+#solution { background: var(--ink); }
+.solution-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.solution-features { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+.sol-feat {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.5rem; border-radius: 16px;
+  border: 1px solid var(--border); transition: border-color 0.3s, background 0.3s;
+  cursor: none;
+}
+.sol-feat:hover { border-color: rgba(200,241,53,0.2); background: rgba(200,241,53,0.03); }
+.sol-feat-icon {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(200,241,53,0.1); display: flex; align-items: center;
+  justify-content: center; color: var(--accent);
+}
+.sol-feat-text h4 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.sol-feat-text p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+/* ─── PHONE MOCKUP ───────────────────────────────────────────── */
+.phone-wrap {
+  position: relative; display: flex; justify-content: center;
+}
+.phone-glow {
+  position: absolute; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,241,53,0.15) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  filter: blur(40px);
+}
+.phone {
+  width: 280px; height: 560px; border-radius: 40px;
+  background: var(--mid); border: 2px solid rgba(255,255,255,0.1);
+  position: relative; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,0.6);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.phone-notch {
+  width: 100px; height: 28px; background: var(--ink);
+  border-radius: 0 0 20px 20px; margin: 0 auto;
+}
+.phone-screen { padding: 1rem; }
+.phone-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.phone-app-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 800; color: var(--paper); }
+.phone-balance-card {
+  background: linear-gradient(135deg, var(--accent) 0%, #a0c020 100%);
+  border-radius: 20px; padding: 1.2rem; margin-bottom: 1rem; color: var(--ink);
+}
+.phone-balance-label { font-size: 0.7rem; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+.phone-balance-amt { font-family: var(--font-head); font-size: 2rem; font-weight: 800; }
+.phone-tap-btn {
+  background: var(--ink); color: var(--accent); border-radius: 14px;
+  padding: 1rem; text-align: center; font-family: var(--font-head); font-weight: 700;
+  font-size: 0.9rem; margin-bottom: 1rem; border: 1px solid rgba(200,241,53,0.2);
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.phone-history-title { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+.phone-ride {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.82rem;
+}
+.phone-ride-info { display: flex; align-items: center; gap: 0.6rem; }
+.phone-ride-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.phone-ride-amt { color: var(--accent); font-weight: 600; }
+
+/* ─── VISION ─────────────────────────────────────────────────── */
+#vision {
+  background: var(--paper); color: var(--ink);
+  position: relative; overflow: hidden;
+}
+#vision .section-label { color: #5a6800; }
+#vision .section-body { color: #555; }
+.vision-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.vision-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+.vision-card {
+  background: white; border-radius: 20px; padding: 2rem;
+  border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.vision-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+.vision-card-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(90,104,0,0.08); display: flex;
+  align-items: center; justify-content: center; color: #6a7a00; margin-bottom: 1rem;
+}
+.vision-card h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+.vision-card p { font-size: 0.88rem; color: #666; line-height: 1.65; }
+
+/* ─── MARKET ─────────────────────────────────────────────────── */
+#market { background: var(--mid); }
+.market-inner { max-width: 1200px; margin: 0 auto; }
+.market-header { text-align: center; margin-bottom: 4rem; }
+.market-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.market-stat {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.5rem; text-align: center;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.market-stat:hover { transform: translateY(-4px); border-color: rgba(200,241,53,0.2); }
+.market-stat-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,241,53,0.05) 0%, transparent 60%);
+}
+.market-big { font-family: var(--font-head); font-size: 3.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.market-unit { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.5rem; }
+.market-desc { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; line-height: 1.6; }
+
+/* ─── ADVANTAGE ──────────────────────────────────────────────── */
+#advantage { background: var(--ink); }
+.advantage-inner { max-width: 1200px; margin: 0 auto; }
+.advantage-header { text-align: center; margin-bottom: 4rem; }
+.advantage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.adv-card {
+  display: flex; gap: 1.5rem; padding: 2rem;
+  border: 1px solid var(--border); border-radius: 20px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.adv-card:hover { border-color: rgba(200,241,53,0.15); background: rgba(200,241,53,0.02); }
+.adv-num {
+  font-family: var(--font-head); font-size: 4rem; font-weight: 800;
+  color: rgba(200,241,53,0.08); line-height: 1; flex-shrink: 0;
+}
+.adv-body h4 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+.adv-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+/* ─── TRACTION ───────────────────────────────────────────────── */
+#traction { background: var(--mid); }
+.traction-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.traction-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+.traction-item {
+  display: flex; gap: 1.5rem; align-items: center;
+  padding: 1.5rem; border-radius: 16px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+}
+.traction-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(200,241,53,0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+.traction-text h4 { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+.traction-text p { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+.traction-visual {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 24px; padding: 2.5rem;
+}
+.traction-bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
+.traction-bar-wrap { height: 8px; background: rgba(255,255,255,0.06); border-radius: 100px; margin-bottom: 1.2rem; overflow: hidden; }
+.traction-bar { height: 100%; background: var(--accent); border-radius: 100px; width: 0; transition: width 1.4s var(--ease); }
+.traction-bar.in { }
+.traction-survey-note { text-align: center; margin-top: 1.5rem; color: var(--muted); font-size: 0.82rem; font-style: italic; }
+
+/* ─── REVENUE ────────────────────────────────────────────────── */
+#revenue { background: var(--ink); }
+.revenue-inner { max-width: 1200px; margin: 0 auto; }
+.revenue-header { text-align: center; margin-bottom: 4rem; }
+.revenue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.rev-card {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem; text-align: center;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.rev-card:hover { transform: translateY(-4px); border-color: rgba(200,241,53,0.2); }
+.rev-card-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  background: rgba(200,241,53,0.08); border: 1px solid rgba(200,241,53,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); margin: 0 auto 1.2rem;
+}
+.rev-card h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+.rev-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+.rev-highlight {
+  background: linear-gradient(135deg, rgba(200,241,53,0.08) 0%, transparent 100%);
+  border-color: rgba(200,241,53,0.25) !important;
+}
+
+/* ─── TEAM ───────────────────────────────────────────────────── */
+#team { background: var(--mid); }
+.team-inner { max-width: 1000px; margin: 0 auto; }
+.team-header { text-align: center; margin-bottom: 4rem; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.team-card {
+  text-align: center; padding: 2.5rem 2rem;
+  border: 1px solid var(--border); border-radius: 24px;
+  background: rgba(255,255,255,0.02);
+  transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s;
+}
+.team-card:hover { transform: translateY(-8px); border-color: rgba(200,241,53,0.2); background: rgba(200,241,53,0.03); }
+.team-avatar {
+  width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1.2rem;
+  background: linear-gradient(135deg, rgba(200,241,53,0.15), rgba(200,241,53,0.05));
+  border: 2px solid rgba(200,241,53,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; color: var(--accent);
+  position: relative;
+  /* IMAGE PROVISION: Replace background/content with <img src="team/soundar.jpg"> */
+}
+.team-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.team-name { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; }
+.team-role {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin-top: 0.3rem;
+}
+.team-bio { color: var(--muted); font-size: 0.85rem; line-height: 1.65; margin-top: 1rem; }
+.team-socials { display: flex; justify-content: center; gap: 0.8rem; margin-top: 1.2rem; }
+.team-social {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); transition: color 0.2s, border-color 0.2s; cursor: none;
+  text-decoration: none;
+}
+.team-social:hover { color: var(--accent); border-color: rgba(200,241,53,0.3); }
+
+/* ─── CTA ────────────────────────────────────────────────────── */
+#cta {
+  background: var(--ink); text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-orb {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,241,53,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  filter: blur(60px); pointer-events: none;
+}
+.cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+.cta-title {
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.02em;
+}
+.cta-title span { color: var(--accent); }
+.cta-sub { color: var(--muted); font-size: 1rem; margin: 1.5rem 0 2.5rem; line-height: 1.7; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ─── CONTACT ────────────────────────────────────────────────── */
+#contact { background: var(--mid); }
+.contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-info { }
+.contact-details { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2.5rem; }
+.contact-item { display: flex; gap: 1rem; align-items: center; }
+.contact-item-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(200,241,53,0.08); border: 1px solid rgba(200,241,53,0.15);
+  display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0;
+}
+.contact-item-text { font-size: 0.9rem; color: var(--muted); }
+.contact-item-text strong { color: var(--paper); display: block; margin-bottom: 0.1rem; }
+
+.contact-form { }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; color: var(--paper);
+  font-family: var(--font-body); font-size: 0.95rem;
+  transition: border-color 0.2s, background 0.2s; outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: rgba(200,241,53,0.3); background: rgba(200,241,53,0.03); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit {
+  width: 100%; background: var(--accent); color: var(--ink);
+  border: none; padding: 1rem; border-radius: 12px;
+  font-family: var(--font-body); font-weight: 700; font-size: 1rem;
+  cursor: none; transition: transform 0.2s, box-shadow 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(200,241,53,0.2); }
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  background: var(--ink); border-top: 1px solid var(--border);
+  padding: 3rem 5%;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 1rem; }
+.footer-logo { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; }
+.footer-logo span { color: var(--accent); }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--paper); }
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes fade-up { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+
+/* ─── MARQUEE ────────────────────────────────────────────────── */
+.marquee-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); padding: 1rem 0; }
+.marquee-track { display: flex; gap: 4rem; width: max-content; animation: marquee 20s linear infinite; }
+.marquee-item { display: flex; align-items: center; gap: 0.8rem; font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: block; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .solution-inner { grid-template-columns: 1fr; }
+  .phone-wrap { order: -1; }
+  .vision-inner { grid-template-columns: 1fr; }
+  .market-stats { grid-template-columns: 1fr; }
+  .advantage-grid { grid-template-columns: 1fr; }
+  .traction-inner { grid-template-columns: 1fr; }
+  .revenue-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  nav { padding: 1rem 4%; }
+  section { padding: 5rem 4%; }
+  .hero-stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" style="cursor:pointer;" onclick="document.getElementById('zyrap-intro').scrollIntoView({behavior:'smooth'})">
+    ZY<span>R</span>AP
+  </div>
+  <ul class="nav-links">
+    <li><a href="#zyrap-intro">Zyrap</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.open('https://play.google.com/store/apps/details?id=com.zyrap&pcampaignid=web_share', '_blank')">Try Now !</button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <i data-lucide="menu" width="22" height="22"></i>
+  </button>
+</nav>
+
+<!-- ZYRAP INTRO -->
+<section id="zyrap-intro">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="zyrap-eyebrow">Zyrap Innovations Private Limited</div>
+
+  <div class="zyrap-brand">ZY<span>R</span>AP</div>
+
+  <p class="zyrap-tagline">
+    We build technology products for the real world — starting with the everyday moments that most people overlook, and the systems that need to work better.
+  </p>
+
+  <div class="zyrap-divider"></div>
+</section>
+
+<!-- PRODUCT SWITCHER -->
+<section id="products">
+  <div class="products-label">Our Products</div>
+  <div class="products-rail">
+
+    <!-- ROUTEPASS — active by default -->
+    <div class="product-tab active" data-product="routepass" onclick="switchProduct('routepass', this)">
+      <div class="product-tab-badge">Live · Pilot</div>
+      <div class="product-tab-icon"><i data-lucide="bus" width="20" height="20"></i></div>
+      <div class="product-tab-info">
+        <div class="product-tab-name">RoutePass</div>
+        <div class="product-tab-desc">Digital bus ticketing — Coimbatore</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="products-hint">Select a product to explore</div>
+</section>
+
+<!-- PRODUCT CONTENT — everything below is scoped to the selected product -->
+<div id="product-content">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-badge">
+    <span>Now in Pilot — Coimbatore · Sathyamangalam</span>
+  </div>
+
+  <h1 class="hero-h1">
+    <span>Tap.</span>
+    <span class="line-accent">Ride.</span>
+    <span class="line-outline">Done.</span>
+  </h1>
+
+  <p class="hero-sub">
+    RoutePass replaces cash-based ticketing on private buses with a single-tap, prepaid digital experience — built for the real conditions of Indian daily commute.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#solution" class="btn-primary">
+      <i data-lucide="zap" width="16" height="16"></i>
+      See How It Works
+    </a>
+    <a href="#contact" class="btn-ghost">
+      <i data-lucide="mail" width="16" height="16"></i>
+      Partner With Us
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">41K</div>
+      <div class="stat-lbl">Daily Buses</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1.75Cr+</div>
+      <div class="stat-lbl">Daily Commuters</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">&lt;5%</div>
+      <div class="stat-lbl">Digitized Today</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item"><span class="marquee-dot"></span>Tap & Pay</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Credit Points</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Digital Tickets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zero Change Needed</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>First Mover in TN</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Instant Deduction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Destination Alert</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Radeem Free Tickets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Ride History</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Operator Dashboard</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tap & Pay</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Credit Points</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Digital Tickets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zero Change Needed</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>First Mover in TN</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Instant Deduction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Radeem Free Tickets</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Destination Alert</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Ride History</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Operator Dashboard</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-header reveal">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">Cash is killing the commute</h2>
+      <p class="section-body" style="margin:1rem auto 0;">Millions of Tamil Nadu commuters still wrestle with exact change, slow payments, and lost paper tickets — every single day.</p>
+    </div>
+    <div class="problems-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon"><i data-lucide="wallet" width="20" height="20"></i></div>
+        <h3>Cash & Change Dependency</h3>
+        <p>Most private bus passengers in Tamil Nadu still rely entirely on cash. In a state where UPI is near-universal, this daily friction affects millions of commuters who already have digital wallets in their pockets.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon"><i data-lucide="clock" width="20" height="20"></i></div>
+        <h3>Painfully Slow Payments</h3>
+        <p>The existing government POS QR system is completely unusable during rush hours. Scanning, authenticating, and confirming payments in a crowded moving bus creates massive delays and frustration for everyone.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon"><i data-lucide="file-x" width="20" height="20"></i></div>
+        <h3>Lost Paper Tickets</h3>
+        <p>Paper tickets get lost, torn, or misplaced constantly. There is no digital record for passengers or operators — making refunds, disputes, and tracking completely impossible in the current system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-inner" style="max-width:1200px;margin:0 auto;">
+    <div>
+      <div class="section-label reveal">Our Solution</div>
+      <h2 class="section-title reveal reveal-delay-1">One tap.<br/>Every ride.</h2>
+      <p class="section-body reveal reveal-delay-2">RoutePass is purpose-built for the real conditions of a crowded, moving private bus. Not a generic UPI app retrofitted for transit — a dedicated ticketing layer built from the ground up for Tamil Nadu commuters.</p>
+      <div class="solution-features">
+        <div class="sol-feat reveal reveal-delay-1">
+          <div class="sol-feat-icon"><i data-lucide="zap" width="20" height="20"></i></div>
+          <div class="sol-feat-text">
+            <h4>Tap & Pay — No App Switching</h4>
+            <p>Passengers pay with a single tap. No UPI app, no PIN, no waiting. The interface is built for speed so even a standing, moving bus ride is completely frictionless.</p>
+          </div>
+        </div>
+        <div class="sol-feat reveal reveal-delay-2">
+          <div class="sol-feat-icon"><i data-lucide="star" width="20" height="20"></i></div>
+          <div class="sol-feat-text">
+            <h4>Credit Points — Load Once, Ride Many</h4>
+            <p>Users load Credit Points into their RoutePass account and tap to deduct per ride. No exact change, no cash at all. Every deduction is instant and transparent.</p>
+          </div>
+        </div>
+        <div class="sol-feat reveal reveal-delay-3">
+          <div class="sol-feat-icon"><i data-lucide="receipt" width="20" height="20"></i></div>
+          <div class="sol-feat-text">
+            <h4>Digital Tickets — Permanent Ride History</h4>
+            <p>Every transaction generates a digital ticket stored in the app — permanent ride history, easy dispute resolution, and a clear paper trail for operators and passengers alike.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone Mockup -->
+    <div class="phone-wrap reveal">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-app-name">RoutePass</div>
+            <i data-lucide="bell" width="18" height="18" style="color:var(--muted)"></i>
+          </div>
+          <div class="phone-balance-card">
+            <div class="phone-balance-label">Credit Points</div>
+            <div class="phone-balance-amt">248 CP</div>
+            <div style="font-size:0.72rem;margin-top:0.3rem;opacity:0.6;">RoutePass Active</div>
+          </div>
+          <div class="phone-tap-btn">
+            Quick PAY
+          </div>
+          <div class="phone-history-title">Recent Rides</div>
+          <div class="phone-ride">
+            <div class="phone-ride-info">
+              <div class="phone-ride-dot"></div>
+              <span style="font-size:0.8rem;">Sathy → Coimbatore</span>
+            </div>
+            <span class="phone-ride-amt">−12 CP</span>
+          </div>
+          <div class="phone-ride">
+            <div class="phone-ride-info">
+              <div class="phone-ride-dot" style="background:var(--muted)"></div>
+              <span style="font-size:0.8rem;color:var(--muted)">Coimbatore → Sathy</span>
+            </div>
+            <span class="phone-ride-amt" style="color:var(--muted)">−12 CP</span>
+          </div>
+          <div class="phone-ride" style="border:none">
+            <div class="phone-ride-info">
+              <div class="phone-ride-dot" style="background:var(--muted)"></div>
+              <span style="font-size:0.8rem;color:var(--muted)">Credits Added</span>
+            </div>
+            <span style="color:var(--accent);font-weight:600;font-size:0.82rem">+200 CP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-inner">
+    <div>
+      <div class="section-label reveal">Vision & Mission</div>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--ink)">Built to be the<br/>default transport layer</h2>
+      <p class="section-body reveal reveal-delay-2">Starting with private buses in Tamil Nadu, Zyrap aims to become the default ticketing infrastructure for every mode of transport across India.</p>
+
+      <div style="margin-top:2.5rem;" class="reveal reveal-delay-3">
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.9rem;color:#444;">
+            <i data-lucide="check-circle-2" width="18" height="18" style="color:#6a7a00;flex-shrink:0"></i>
+            Stage 1: Private bus ticketing — Tamil Nadu
+          </div>
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.9rem;color:#444;">
+            <i data-lucide="circle-dashed" width="18" height="18" style="color:#aaa;flex-shrink:0"></i>
+            Stage 2: All bus operators across India
+          </div>
+          <div style="display:flex;align-items:center;gap:0.8rem;font-size:0.9rem;color:#aaa;">
+            <i data-lucide="circle-dashed" width="18" height="18" style="color:#ccc;flex-shrink:0"></i>
+            Stage 3: Full mobility ecosystem
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vision-cards">
+      <div class="vision-card reveal reveal-delay-1">
+        <div class="vision-card-icon"><i data-lucide="eye" width="20" height="20"></i></div>
+        <h3>Our Vision</h3>
+        <p>Tech and convenience must be available everywhere we travel, with ease — making RoutePass the go-to app for public transport across India.</p>
+      </div>
+      <div class="vision-card reveal reveal-delay-2">
+        <div class="vision-card-icon"><i data-lucide="target" width="20" height="20"></i></div>
+        <h3>Our Mission</h3>
+        <p>Eliminate cash from private bus travel in Tamil Nadu first, then scale across India — by building the fastest, simplest ticketing experience for daily commuters.</p>
+      </div>
+      <div class="vision-card reveal reveal-delay-3">
+        <div class="vision-card-icon"><i data-lucide="shield" width="20" height="20"></i></div>
+        <h3>What We Stand For</h3>
+        <p>Speed over complexity. Commuters shouldn't have to think about app switching or searching — they should just ride. Everything in one place, always ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="market-inner">
+    <div class="market-header reveal">
+      <div class="section-label">Market Opportunity</div>
+      <h2 class="section-title">A greenfield the size of a state</h2>
+      <p class="section-body" style="margin:1rem auto 0;">Tamil Nadu has one of the largest private bus networks in India — almost entirely untouched by digital ticketing. This is a first-mover opportunity at massive scale.</p>
+    </div>
+    <div class="market-stats">
+      <div class="market-stat reveal reveal-delay-1">
+        <div class="market-stat-bg"></div>
+        <div class="market-big">41K</div>
+        <div class="market-unit">Buses Daily</div>
+        <div class="market-desc">8,500 private + 32,500 government buses operating daily across Tamil Nadu</div>
+      </div>
+      <div class="market-stat reveal reveal-delay-2">
+        <div class="market-stat-bg"></div>
+        <div class="market-big">1.75Cr</div>
+        <div class="market-unit">Daily Commuters</div>
+        <div class="market-desc">Estimated daily ridership across Tamil Nadu — one of India's most transit-dependent states</div>
+      </div>
+      <div class="market-stat reveal reveal-delay-3">
+        <div class="market-stat-bg"></div>
+        <div class="market-big">&lt;5%</div>
+        <div class="market-unit">Digitized Today</div>
+        <div class="market-desc">Despite near-universal UPI adoption, less than 5% of private bus ticketing is currently digital</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGE -->
+<section id="advantage">
+  <div class="advantage-inner">
+    <div class="advantage-header reveal">
+      <div class="section-label">Why Zyrap Wins</div>
+      <h2 class="section-title">Key Competitive Advantages</h2>
+      <p class="section-body" style="margin:1rem auto 0;">No direct competitor exists for private bus digital ticketing in Tamil Nadu. Zyrap is establishing the category before anyone else does.</p>
+    </div>
+    <div class="advantage-grid">
+      <div class="adv-card reveal reveal-delay-1">
+        <div class="adv-num">01</div>
+        <div class="adv-body">
+          <h4>Purpose-Built for Buses</h4>
+          <p>Unlike generic UPI apps, Zyrap is designed specifically for the moving, crowded, cash-heavy environment of Tamil Nadu private buses. One tap. Done. No friction.</p>
+        </div>
+      </div>
+      <div class="adv-card reveal reveal-delay-2">
+        <div class="adv-num">02</div>
+        <div class="adv-body">
+          <h4>Credit Points — Instant & Frictionless</h4>
+          <p>Users load Credit Points once and tap to deduct per ride — no UPI authentication every trip. Faster than cash, faster than QR scanning, with a permanent digital record every time.</p>
+        </div>
+      </div>
+      <div class="adv-card reveal reveal-delay-3">
+        <div class="adv-num">03</div>
+        <div class="adv-body">
+          <h4>First Mover Advantage</h4>
+          <p>No direct competitor exists for private bus digital ticketing in Tamil Nadu. Zyrap is establishing the category and building operator relationships before anyone else.</p>
+        </div>
+      </div>
+      <div class="adv-card reveal reveal-delay-4">
+        <div class="adv-num">04</div>
+        <div class="adv-body">
+          <h4>Multiple Revenue Streams</h4>
+          <p>Transaction fees, operator subscriptions, and in-app advertising create multiple monetization streams from day one — not a single bet on one model.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACTION -->
+<section id="traction">
+  <div class="traction-inner">
+    <div>
+      <div class="section-label reveal">Traction</div>
+      <h2 class="section-title reveal reveal-delay-1">Validated.<br/>Real. Proven.</h2>
+      <p class="section-body reveal reveal-delay-2">We went to the route. We surveyed 200 daily commuters on the Coimbatore–Sathyamangalam corridor. The data is unambiguous.</p>
+      <div class="traction-stats">
+        <div class="traction-item reveal reveal-delay-1">
+          <div class="traction-icon"><i data-lucide="users" width="22" height="22"></i></div>
+          <div class="traction-text">
+            <h4>200+</h4>
+            <p>Daily commuters surveyed on Coimbatore–Sathyamangalam route</p>
+          </div>
+        </div>
+        <div class="traction-item reveal reveal-delay-2">
+          <div class="traction-icon"><i data-lucide="bus" width="22" height="22"></i></div>
+          <div class="traction-text">
+            <h4>3 Operators</h4>
+            <p>Bus owners validated — pilot actively underway</p>
+          </div>
+        </div>
+        <div class="traction-item reveal reveal-delay-3">
+          <div class="traction-icon"><i data-lucide="trending-up" width="22" height="22"></i></div>
+          <div class="traction-text">
+            <h4>Strong Signal</h4>
+            <p>Majority would switch to digital immediately if faster than cash</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traction-visual reveal reveal-delay-2">
+      <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:1.5rem;">Survey Results — Commuter Sentiment</div>
+
+      <div class="traction-bar-label">
+        <span>Would switch to digital ticketing</span><span style="color:var(--accent)">82%</span>
+      </div>
+      <div class="traction-bar-wrap"><div class="traction-bar" data-width="82"></div></div>
+
+      <div class="traction-bar-label">
+        <span>Found cash ticketing frustrating</span><span style="color:var(--accent)">76%</span>
+      </div>
+      <div class="traction-bar-wrap"><div class="traction-bar" data-width="76"></div></div>
+
+      <div class="traction-bar-label">
+        <span>Prefer digital over paper tickets</span><span style="color:var(--accent)">88%</span>
+      </div>
+      <div class="traction-bar-wrap"><div class="traction-bar" data-width="88"></div></div>
+
+      <div class="traction-bar-label">
+        <span>Use UPI for other payments</span><span style="color:var(--accent)">91%</span>
+      </div>
+      <div class="traction-bar-wrap"><div class="traction-bar" data-width="91"></div></div>
+
+      <div class="traction-survey-note">Survey of 200 commuters — Coimbatore–Sathyamangalam corridor, April 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section id="revenue">
+  <div class="revenue-inner">
+    <div class="revenue-header reveal">
+      <div class="section-label">Revenue Model</div>
+      <h2 class="section-title">Multiple streams.<br/>Day one monetization.</h2>
+      <p class="section-body" style="margin:1rem auto 0;">Zyrap generates revenue from operators and passengers — with core SaaS subscriptions, per-ticket commissions, and expansion streams on top.</p>
+    </div>
+    <div class="revenue-grid">
+      <div class="rev-card rev-highlight reveal reveal-delay-1">
+        <div class="rev-card-icon"><i data-lucide="building-2" width="24" height="24"></i></div>
+        <h3>B2B SaaS — Operator Subscription</h3>
+        <p>Monthly subscription from bus operators. Includes access to the Zyrap dashboard: revenue tracking, passenger analytics, automated settlements, and reporting.</p>
+        <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--accent);font-weight:600;">Core Revenue Stream</div>
+      </div>
+      <div class="rev-card reveal reveal-delay-2">
+        <div class="rev-card-icon"><i data-lucide="coins" width="24" height="24"></i></div>
+        <h3>Per-Ticket Commission</h3>
+        <p>₹0.75 average commission per ticket. At 500 buses × 650 daily users × 30% adoption — that's ₹73,125 in daily revenue potential from transaction fees alone.</p>
+        <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);">Scales with adoption</div>
+      </div>
+      <div class="rev-card reveal reveal-delay-3">
+        <div class="rev-card-icon"><i data-lucide="megaphone" width="24" height="24"></i></div>
+        <h3>Expansion Revenue</h3>
+        <p>In-app advertising to commuter base, premium RoutePass subscriptions for frequent riders — adding recurring consumer revenue as Zyrap scales across Tamil Nadu.</p>
+        <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);">Post-expansion unlock</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-inner">
+    <div class="team-header reveal">
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">Built by commuters,<br/>for commuters.</h2>
+      <p class="section-body" style="margin:1rem auto 0;">We've experienced the problem firsthand. From daily commutes to real-world constraints — everything we build comes from understanding how people actually travel.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar" style="background:none;border:2px solid rgba(200,241,53,0.15);padding:0;overflow:hidden;">
+          <img src="https://wwzvzglspewaomvbbdtx.supabase.co/storage/v1/object/public/images/soundar.jpg" alt="Soundar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+        </div>
+        <div class="team-name">Soundar</div>
+        <div class="team-role">Director, Software Engineering</div>
+        <div class="team-bio">Leads product architecture and engineering. Builds the backend systems and payment stack that makes Zyrap reliable in real-world conditions.</div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar" style="background:none;border:2px solid rgba(200,241,53,0.15);padding:0;overflow:hidden;">
+          <img src="https://wwzvzglspewaomvbbdtx.supabase.co/storage/v1/object/public/images/maithees.jpg" alt="Maitheesh" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+        </div>
+        <div class="team-name">Maitheesh</div>
+        <div class="team-role">Director, Field Operations</div>
+        <div class="team-bio">Owns operator partnerships and on-ground rollout across Sathy-Coimbatore bus routes. The bridge between product and the real world of daily transit.</div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar" style="background:none;border:2px solid rgba(200,241,53,0.15);padding:0;overflow:hidden;">
+          <img src="https://wwzvzglspewaomvbbdtx.supabase.co/storage/v1/object/public/images/siby.jpg" alt="Sibyraj" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+        </div>
+        <div class="team-name">Sibyraj</div>
+        <div class="team-role">Director, Software Engineering</div>
+        <div class="team-bio">Drives frontend and mobile development. Ensures the tap-to-pay experience is fast, intuitive, and reliable in the most challenging commute environments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-orb"></div>
+  <div class="cta-inner">
+    <div class="section-label reveal" style="justify-content:center;">Early Access</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to ride<br/>the <span>future?</span></h2>
+    <p class="cta-sub reveal reveal-delay-2">Join the pilot program. Whether you're a bus operator ready to go digital, or an investor who sees the opportunity — let's build this together.</p>
+    <div class="cta-buttons reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">
+        <i data-lucide="arrow-right" width="16" height="16"></i>
+        Download App
+      </a>
+      <a href="https://zyrap.com" class="btn-ghost" target="_blank">
+        <i data-lucide="external-link" width="16" height="16"></i>
+        Visit zyrap.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label reveal">Contact</div>
+      <h2 class="section-title reveal reveal-delay-1">Let's talk.</h2>
+      <p class="section-body reveal reveal-delay-2">Whether you're a bus operator, investor, or someone who wants to help reshape daily mobility in India — we'd love to hear from you.</p>
+      <div class="contact-details">
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-item-icon"><i data-lucide="globe" width="18" height="18"></i></div>
+          <div class="contact-item-text">
+            <strong>Website</strong>
+            <a href="https://zyrap.com" style="color:var(--muted);text-decoration:none;" target="_blank">zyrap.com</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-item-icon"><i data-lucide="map-pin" width="18" height="18"></i></div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+             985/9, Ganeshpuram, Punjai Puliampatti 638459, Erode, Tamil Nadu.
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-item-icon"><i data-lucide="building" width="18" height="18"></i></div>
+          <div class="contact-item-text">
+            <strong>Company</strong>
+            Zyrap Innovations Pvt Ltd
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-4">
+          <div class="contact-item-icon"><i data-lucide="activity" width="18" height="18"></i></div>
+          <div class="contact-item-text">
+            <strong>Stage</strong>
+            Pilot — Actively onboarding operators
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Arjun" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Kumar" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="arjun@example.com" />
+      </div>
+      <div class="form-group">
+        <label>I am a…</label>
+        <select>
+          <option value="">Select your role</option>
+          <option>Bus Operator</option>
+          <option>Investor</option>
+          <option>Daily Commuter</option>
+          <option>Potential Team Member</option>
+          <option>Media / Press</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your interest in Zyrap — routes, scale, or investment thesis..."></textarea>
+      </div>
+      <button class="form-submit">
+        <i data-lucide="send" width="16" height="16"></i>
+        Send Message
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- END PRODUCT CONTENT -->
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;flex-direction:column;gap:0.3rem;">
+      <div class="footer-logo">ZY<span>R</span>AP</div>
+      <div style="font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;">Zyrap Innovations Private Limited</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#zyrap-intro">Company</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 Zyrap Innovations Pvt Ltd. Tamil Nadu, India.</div>
+  </div>
+</footer>
+
+<script>
+// Init Lucide icons
+lucide.createIcons();
+
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObs.observe(el));
+
+// Bar chart animate
+const bars = document.querySelectorAll('.traction-bar');
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const w = e.target.getAttribute('data-width');
+      setTimeout(() => { e.target.style.width = w + '%'; }, 200);
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+bars.forEach(b => barObs.observe(b));
+
+// Counter animation
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const duration = 1800;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Hamburger (mobile nav toggle)
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', () => {
+  navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+  navLinks.style.flexDirection = 'column';
+  navLinks.style.position = 'absolute';
+  navLinks.style.top = '70px';
+  navLinks.style.right = '4%';
+  navLinks.style.background = 'rgba(10,11,15,0.98)';
+  navLinks.style.padding = '1.5rem';
+  navLinks.style.borderRadius = '16px';
+  navLinks.style.border = '1px solid rgba(255,255,255,0.08)';
+  navLinks.style.gap = '1.2rem';
+  lucide.createIcons();
+});
+
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    if (navLinks.style.display === 'flex' && window.innerWidth < 900) {
+      navLinks.style.display = 'none';
+    }
+  });
+});
+
+// Product switcher
+function switchProduct(productId, tabEl) {
+  // Update tab active states
+  document.querySelectorAll('.product-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+
+  // Animate the product content out then in
+  const content = document.getElementById('product-content');
+  content.style.opacity = '0';
+  content.style.transform = 'translateY(20px)';
+  content.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+  setTimeout(() => {
+    // ─── Future: swap content here based on productId ───
+    // if (productId === 'routepass') { ... inject routepass HTML }
+    // if (productId === 'nextproduct') { ... inject next product HTML }
+    content.style.opacity = '1';
+    content.style.transform = 'none';
+
+    // Scroll to product content
+    content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Re-init icons and observers after content swap
+    lucide.createIcons();
+  }, 300);
+}
+
+// Update nav active product label on scroll
+const productSections = ['routepass'];
+
+const contactForm = document.querySelector('.contact-form');
+const formSubmitBtn = document.querySelector('.form-submit');
+const firstNameInput = contactForm.querySelector('input[type="text"][placeholder="Arjun"]');
+const lastNameInput = contactForm.querySelector('input[type="text"][placeholder="Kumar"]');
+const emailInput = contactForm.querySelector('input[type="email"]');
+const roleSelect = contactForm.querySelector('select');
+const messageInput = contactForm.querySelector('textarea');
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getActiveProductName() {
+  const activeTab = document.querySelector('.product-tab.active .product-tab-name');
+  return activeTab ? activeTab.textContent.trim() : 'Unknown Product';
+}
+
+function setButtonState(state) {
+  if (state === 'sending') {
+    formSubmitBtn.disabled = true;
+    formSubmitBtn.innerHTML = '<i data-lucide="loader-circle" width="16" height="16"></i> Sending...';
+    formSubmitBtn.style.background = 'rgba(255,255,255,0.12)';
+    formSubmitBtn.style.color = 'var(--paper)';
+  } else if (state === 'success') {
+    formSubmitBtn.disabled = false;
+    formSubmitBtn.innerHTML = '<i data-lucide="check" width="16" height="16"></i> Message Sent';
+    formSubmitBtn.style.background = '#1a2e00';
+    formSubmitBtn.style.color = 'var(--accent)';
+  } else if (state === 'error') {
+    formSubmitBtn.disabled = false;
+    formSubmitBtn.innerHTML = '<i data-lucide="alert-circle" width="16" height="16"></i> Try Again';
+    formSubmitBtn.style.background = '#3a1015';
+    formSubmitBtn.style.color = '#ffb3b3';
+  } else {
+    formSubmitBtn.disabled = false;
+    formSubmitBtn.innerHTML = '<i data-lucide="send" width="16" height="16"></i> Send Message';
+    formSubmitBtn.style.background = 'var(--accent)';
+    formSubmitBtn.style.color = 'var(--ink)';
+  }
+  lucide.createIcons();
+}
+
+formSubmitBtn.addEventListener('click', async () => {
+  const firstName = firstNameInput.value.trim();
+  const lastName = lastNameInput.value.trim();
+  const fullName = `${firstName} ${lastName}`.trim() || 'Anonymous';
+  const email = emailInput.value.trim();
+  const role = roleSelect.value || 'Not specified';
+  const message = messageInput.value.trim();
+  const selectedProduct = getActiveProductName();
+
+  if (!email || !message) {
+    setButtonState('error');
+    setTimeout(() => setButtonState('default'), 2500);
+    return;
+  }
+
+  const subject = `New ${selectedProduct} enquiry from ${fullName}`;
+  const html = `
+    <h2>New Zyrap Contact Submission</h2>
+    <p><strong>Selected Product:</strong> ${escapeHtml(selectedProduct)}</p>
+    <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+    <p><strong>Role:</strong> ${escapeHtml(role)}</p>
+    <hr />
+    <p><strong>Message:</strong></p>
+    <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+  `;
+
+  setButtonState('sending');
+
+  try {
+    const response = await fetch('https://wwzvzglspewaomvbbdtx.supabase.co/functions/v1/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        to: 'zyrapteam@gmail.com',
+        subject,
+        html
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to send email');
+    }
+
+    setButtonState('success');
+    setTimeout(() => setButtonState('default'), 3000);
+  } catch (error) {
+    setButtonState('error');
+    setTimeout(() => setButtonState('default'), 3000);
+  }
+});
+</script>
+</body>
+</html>
